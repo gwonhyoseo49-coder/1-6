@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -9,9 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
   --bg: #faf8f5;
@@ -28,21 +27,11 @@ body {
   font-family: 'Gowun Dodum', sans-serif;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
-}
+button { font: inherit; cursor: pointer; }
 
 header {
   text-align: center;
   padding: 76px 20px 48px;
-}
-
-.heart {
-  color: #bd8e8e;
-  font-size: 19px;
-  letter-spacing: 8px;
-  margin-bottom: 18px;
 }
 
 h1 {
@@ -156,13 +145,11 @@ main {
   transition: transform 0.5s;
 }
 
-.photo-card:hover img {
+.photo-card:hover .photo-frame img {
   transform: scale(1.04);
 }
 
-.photo-info {
-  padding: 12px 2px 0;
-}
+.photo-info { padding: 12px 2px 0; }
 
 .photo-date {
   font-size: 11px;
@@ -186,6 +173,18 @@ main {
   margin-top: 8px;
 }
 
+.photo-count {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(40, 36, 32, 0.68);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  z-index: 2;
+}
+
 .empty {
   grid-column: 1 / -1;
   text-align: center;
@@ -203,103 +202,14 @@ footer {
   line-height: 2;
 }
 
-footer .footer-heart {
+.footer-heart {
   color: #bd8e8e;
   font-size: 17px;
   margin-bottom: 8px;
 }
 
-/* 사진 크게 보기 */
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 10;
-  inset: 0;
-  background: rgba(28, 25, 22, 0.92);
-  align-items: center;
-  justify-content: center;
-  padding: 22px;
-}
+/* 메모 카드 */
 
-.modal.show {
-  display: flex;
-}
-
-.modal-content {
-  max-width: 850px;
-  width: 100%;
-  max-height: 92vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.modal img {
-  max-width: 100%;
-  max-height: 76vh;
-  object-fit: contain;
-}
-
-.modal-caption {
-  color: white;
-  text-align: center;
-  font-size: 14px;
-  line-height: 1.8;
-  margin-top: 15px;
-}
-
-.close {
-  position: fixed;
-  top: 18px;
-  right: 22px;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 34px;
-  font-weight: 300;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 650px) {
-  header {
-    padding-top: 65px;
-  }
-
-  main {
-    padding-left: 15px;
-    padding-right: 15px;
-  }
-
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 23px 12px;
-  }
-
-  .toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .filters {
-    gap: 6px;
-  }
-
-  .filter {
-    padding: 7px 11px;
-  }
-}
-
-/* 사진이 없는 추억 메모 카드 */
 .memo-frame {
   background: #f7f0e7;
   color: #6f5747;
@@ -307,7 +217,6 @@ footer .footer-heart {
   align-items: center;
   justify-content: center;
   padding: 18px;
-  box-sizing: border-box;
 }
 
 .memo-content {
@@ -320,7 +229,6 @@ footer .footer-heart {
   text-align: center;
   border: 1px dashed #d6c2ae;
   padding: 16px;
-  box-sizing: border-box;
 }
 
 .memo-icon {
@@ -357,13 +265,150 @@ footer .footer-heart {
   margin-top: 12px;
 }
 
+/* 사진 확대 및 넘기기 */
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  background: rgba(28, 25, 22, 0.94);
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.modal.show { display: flex; }
+
+.modal-content {
+  max-width: 850px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.modal-image-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 100px;
+}
+
+.modal img {
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.modal-caption {
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+.modal-counter {
+  color: #d4c9bd;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 34px;
+  font-weight: 300;
+  z-index: 12;
+}
+
+.slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 50%;
+  background: rgba(30,30,30,0.4);
+  color: white;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 11;
+}
+
+.slide-btn.prev { left: 10px; }
+.slide-btn.next { right: 10px; }
+
+.slide-btn:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
 #modalMemoText {
   display: none;
   white-space: pre-wrap;
   line-height: 1.9;
-  color: #6f5747;
+  color: #f0e4d9;
   padding: 12px 4px;
   overflow-wrap: anywhere;
+  text-align: center;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  header { padding-top: 65px; }
+
+  main {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px 12px;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filters { gap: 6px; }
+
+  .filter { padding: 7px 11px; }
+
+  .slide-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+  }
+
+  .slide-btn.prev { left: 3px; }
+  .slide-btn.next { right: 3px; }
 }
 
 </style>
@@ -402,167 +447,292 @@ footer .footer-heart {
   1학년 6반의 소중한 기록<br>
 </footer>
 
+<!-- 확대 화면 -->
+
 <div class="modal" id="modal" onclick="closeModal(event)">
   <button class="close" onclick="hideModal()" aria-label="닫기">×</button>
+
   <div class="modal-content">
-    <img id="modalImage" src="" alt="확대된 추억 사진">
+
+    <div class="modal-image-wrap">
+      <button class="slide-btn prev" id="prevBtn"
+        onclick="changePhoto(-1, event)">‹</button>
+
+      <img id="modalImage" src="" alt="확대된 추억 사진">
+
+      <button class="slide-btn next" id="nextBtn"
+        onclick="changePhoto(1, event)">›</button>
+    </div>
+
     <div class="modal-caption" id="modalCaption"></div>
+    <div class="modal-counter" id="modalCounter"></div>
+    <div id="modalMemoText"></div>
+
   </div>
 </div>
 
 <script>
+
 /*
   사진 추가 방법
-  1. photos 폴더에 사진을 넣기
-  2. 아래 목록에 사진 정보를 추가하기
-  3. src에는 photos/사진파일명.jpg 입력하기
+
+  1. 사진 파일을 HTML 파일과 같은 폴더에 넣기
+  2. 같은 이벤트의 사진은 src 배열 안에 넣기
+  3. caption에 이벤트 이름 입력하기
 
   month는 3월부터 12월까지 3~12,
-  다음 해 1월과 2월은 13, 14로 입력하기
+  다음 해 1월과 2월은 13, 14
+
+  사진별 설명을 따로 쓰고 싶으면
+  captions 배열을 사용하기
 */
 
 const photos = [
+
+  // 4월
+
   {
-    src: "KakaoTalk_20261011_020028509.jpg",
+    src: ["KakaoTalk_20261011_020028509.jpg"],
     month: 4,
     date: "2026.04.02",
     caption: "첫 단체사진",
     category: "단체사진"
   },
+
   {
-    src: "KakaoTalk_20261011_012729306.jpg",
+    src: ["KakaoTalk_20261011_012729306.jpg"],
     month: 4,
     date: "2026.04.07",
     caption: "학습 규칙 만들기",
     category: "학교생활"
   },
+
   {
-    src: "KakaoTalk_20261011_031651689.jpg",
+    src: ["KakaoTalk_20261011_031651689.jpg"],
     month: 4,
     date: "2026.04.10",
     caption: "민채가 그려준 우리반 이미지",
     category: "이벤트"
   },
+
+  // 5월
+  // 같은 날짜의 사진을 하나의 모음집으로 묶음
+
   {
-    src: "KakaoTalk_20261011_012930874.jpg",
+    src: [
+      "KakaoTalk_20261011_012930874_01.jpg",
+      "IMG_1005.jpeg", 
+      "IMG_1012.jpeg",
+      "IMG_1006.jpeg",
+      "IMG_1007.jpeg",
+      "IMG_1008.jpeg",
+      "IMG_1011.jpeg"
+    ],
     month: 5,
     date: "2026.05.15",
-    caption: "스승의 날&혜진쌤 생신",
+    caption: "체육대회",
     category: "단체사진"
   },
+
   {
-    src: "KakaoTalk_20261011_012930874_01.jpg",
+    src: [
+      "KakaoTalk_20261011_012930874_02.jpg",
+      "IMG_1009.jpeg", 
+      "IMG_1010.jpeg"
+    ],
     month: 5,
     date: "2026.05.15",
-    caption: "체육대회 1등",
-    category: "학교생활"
+    caption: "스승의 날&혜진썜 생신",
+    category: "이벤트"
   },
+
   {
-    src: "KakaoTalk_20261011_012930874_04.jpg",
+    src: [
+      "KakaoTalk_20261011_012930874_04.jpg",
+      "IMG_1004.jpeg"
+    ],
     month: 5,
     date: "2026.05.19",
     caption: "현장체험학습",
     category: "단체사진"
   },
+
+  // 6월
+
   {
-    src: "KakaoTalk_20261011_031839234.jpg",
+    src: ["KakaoTalk_20261011_031839234.jpg"],
     month: 6,
     date: "2026.06.12",
     caption: "강당에서 월드컵",
     category: "이벤트"
   },
+
   {
-    src: "KakaoTalk_20261011_012930874_05.jpg",
+    src: ["KakaoTalk_20261011_012930874_05.jpg"],
     month: 6,
     date: "2026.06.18",
     caption: "혜진쌤이 사주신 음료",
     category: "이벤트"
   },
+
   {
-    src: "KakaoTalk_20261011_012930874_06.jpg",
+    src: [
+      "IMG_1013.jpeg",
+      "IMG_1014.jpeg"
+    ],
+    month: 7,
+    date: "2026.07.10",
+    caption: "베이스볼 파이브 2등",
+    category: "학교생활"
+  },
+
+  {
+    src: ["KakaoTalk_20261011_012930874_06.jpg"],
     month: 8,
     date: "2026.08.25",
     caption: "베이스볼 파이브 2등 보상",
     category: "학교생활"
   },
+
+  // 9월
+
   {
-    src: "KakaoTalk_20261011_012930874_07.jpg",
+    src: [
+      "KakaoTalk_20261011_012930874_07.jpg",
+      "IMG_1015.jpeg"
+    ],
     month: 9,
     date: "2026.09.18",
     caption: "혜진쌤 임신 축하드립니다",
     category: "이벤트"
   },
+
   {
-    src: "IMG_1001.jpeg",
+    src: ["IMG_1003.jpeg"],
+    month: 10,
+    date: "2026.10.12",
+    caption: "수현이 전학 전날",
+    category: "이벤트"
+  },
+
+  {
+    src: ["IMG_1002.jpeg"],
+    month: 10,
+    date: "2026.10.12",
+    caption: "화분 심기",
+    category: "학교생활"
+  },
+
+  {
+    src: [
+      "IMG_1001.jpeg",
+      "IMG_1002.jpeg"
+    ],
     month: 11,
     date: "2026.11.28",
     caption: "4-H수경재배 감성일기 우수작 시상 간식",
     category: "학교생활"
   },
+
+  // 추억 메모
+
   {
-  type: "memo",
-  month: 3,
-  date: "2026.03.03",
-  caption: "첫 만남",
-  description: "고등학교 입학식",
-  category: "학교생활"
+    type: "memo",
+    month: 3,
+    date: "2026.03.03",
+    caption: "첫 만남",
+    description: "고등학교 입학식",
+    category: "학교생활"
   },
+
   {
-  type: "memo",
-  month: 4,
-  date: "2026.04.09",
-  caption: "벚꽃데이",
-  description: "우천으로 1학년만 취소ㅜ",
-  category: "학교생활"
+    type: "memo",
+    month: 4,
+    date: "2026.04.09",
+    caption: "벚꽃데이",
+    description: "우천으로 1학년만 취소",
+    category: "학교생활"
   },
+
   {
-  type: "memo",
-  month: 4,
-  date: "2026.04.22",
-  caption: "지구의 날",
-  description: "야자 때 소등행사ㅋㅋ",
-  category: "학교생활"
+    type: "memo",
+    month: 4,
+    date: "2026.04.22",
+    caption: "지구의 날",
+    description: "야자 때 소등행사",
+    category: "학교생활"
   },
+
   {
-  type: "memo",
-  month: 5,
-  date: "2026.05.26",
-  caption: "8교시",
-  description: "혜진쌤이 아이스크림 사주심!",
-  category: "이벤트"
+    type: "memo",
+    month: 5,
+    date: "2026.05.26",
+    caption: "8교시",
+    description: "혜진쌤이 아이스크림 사주심!",
+    category: "이벤트"
   },
+
   {
-  type: "memo",
-  month: 7,
-  date: "2026.07.31",
-  caption: "여름 방과후",
-  description: "혜진쌤이 메가커피 사주심!",
-  category: "이벤트"
+    type: "memo",
+    month: 7,
+    date: "2026.07.31",
+    caption: "여름 방과후",
+    description: "혜진쌤이 메가커피 사주심!",
+    category: "이벤트"
   },
+
   {
-  type: "memo",
-  month: 9,
-  date: "2026.09.11",
-  caption: "진로박람회",
-  description: "우리반이 1등으로 하교함",
-  category: "학교생활"
-  },
+    type: "memo",
+    month: 9,
+    date: "2026.09.11",
+    caption: "진로박람회",
+    description: "우리반이 1등으로 하교함",
+    category: "학교생활"
+  }
+
+  {
+    type: "memo",
+    month: 12,
+    date: "2026.12.16",
+    caption: "2학기 스포츠 리그전",
+    description: "아쉽게 예선 탈락ㅜ",
+    category: "학교생활"
+  }
+
 ];
 
 const monthNames = {
-  3: "3월", 4: "4월", 5: "5월",
-  6: "6월", 7: "7월", 8: "8월",
-  9: "9월", 10: "10월", 11: "11월",
-  12: "12월", 13: "2027년 1월", 14: "2027년 2월"
-};
+  3: "3월",
+  4: "4월",
+  5: "5월",
+  6: "6월",
+  7: "7월",
+  8: "8월",
+  9: "9월",
+  10: "10월",
+  11: "11월",
+  12: "12월"
+}
 
 let currentFilter = "전체";
+let currentAlbum = null;
+let currentIndex = 0;
 
 const filters = document.getElementById("filters");
 const gallery = document.getElementById("gallery");
 const count = document.getElementById("count");
 
+const modal = document.getElementById("modal");
+const modalImage = document.getElementById("modalImage");
+const modalCaption = document.getElementById("modalCaption");
+const modalCounter = document.getElementById("modalCounter");
+const memoText = document.getElementById("modalMemoText");
+
+
+// 월별 필터
+
 function makeFilters() {
+
   const options = [
     "전체",
     ...Object.values(monthNames)
@@ -571,9 +741,12 @@ function makeFilters() {
   filters.innerHTML = "";
 
   options.forEach(option => {
+
     const button = document.createElement("button");
+
     button.className =
       "filter" + (option === currentFilter ? " active" : "");
+
     button.textContent = option;
 
     button.onclick = () => {
@@ -583,41 +756,54 @@ function makeFilters() {
     };
 
     filters.appendChild(button);
+
   });
+
 }
 
+
+// 갤러리 표시
+
 function renderPhotos() {
+
   gallery.innerHTML = "";
 
   const filtered = photos.filter(photo => {
+
     if (currentFilter === "전체") return true;
-    if (currentFilter === photo.category) return true;
+
     return monthNames[photo.month] === currentFilter;
+
   });
 
   count.textContent = `(${filtered.length})`;
 
   if (filtered.length === 0) {
+
     gallery.innerHTML = `
       <div class="empty">
         아직 등록된 추억이 없어<br>
         이 달의 추억을 추가해 줘 ♡
       </div>
     `;
+
     return;
   }
 
   filtered.forEach(photo => {
+
     const card = document.createElement("div");
-    card.className = photo.type === "memo"
-      ? "photo-card memo-card"
-      : "photo-card";
+    card.className = "photo-card";
 
     const frame = document.createElement("div");
     frame.className = "photo-frame";
 
+    // 메모 카드
+
     if (photo.type === "memo") {
+
       frame.classList.add("memo-frame");
+
       frame.innerHTML = `
         <div class="memo-content">
           <div class="memo-icon">✎</div>
@@ -628,18 +814,29 @@ function renderPhotos() {
         </div>
       `;
 
-      frame.querySelector(".memo-title").textContent = photo.caption;
+      frame.querySelector(".memo-title").textContent =
+        photo.caption;
+
       frame.querySelector(".memo-description").textContent =
         photo.description || "";
-    } else {
+
+      card.onclick = () => showMemo(photo);
+
+    }
+
+    // 사진 앨범 카드
+
+    else {
+
       const img = document.createElement("img");
-      img.src = photo.src;
+
+      img.src = photo.src[0];
       img.alt = photo.caption;
       img.loading = "lazy";
 
       img.onerror = () => {
         img.style.display = "none";
-        frame.style.background = "#eee9e2";
+
         frame.innerHTML = `
           <div style="
             height:100%;
@@ -652,12 +849,28 @@ function renderPhotos() {
             padding:12px;
             line-height:2;">
             사진을 확인해 줘 ♡<br>
-            ${photo.src}
+            ${photo.src[0]}
           </div>
         `;
       };
 
       frame.appendChild(img);
+
+      // 사진이 여러 장이면 개수 표시
+
+      if (photo.src.length > 1) {
+
+        const photoCount = document.createElement("div");
+
+        photoCount.className = "photo-count";
+        photoCount.textContent = `▣ ${photo.src.length}`;
+
+        frame.appendChild(photoCount);
+
+      }
+
+      card.onclick = () => showAlbum(photo);
+
     }
 
     const info = document.createElement("div");
@@ -676,76 +889,197 @@ function renderPhotos() {
     category.textContent = photo.category;
 
     info.append(date, caption, category);
+
     card.append(frame, info);
 
-    if (photo.type === "memo") {
-      card.onclick = () => {
-        const modal = document.getElementById("modal");
-        document.getElementById("modalImage").style.display = "none";
-        document.getElementById("modalCaption").textContent =
-          `${photo.date} · ${photo.caption}`;
-
-        let memoText = document.getElementById("modalMemoText");
-
-        if (!memoText) {
-          memoText = document.createElement("div");
-          memoText.id = "modalMemoText";
-          document.getElementById("modalCaption").after(memoText);
-        }
-
-        memoText.textContent = photo.description || "";
-        memoText.style.display = "block";
-        modal.classList.add("show");
-        document.body.style.overflow = "hidden";
-      };
-    } else {
-      card.onclick = () => showModal(photo);
-    }
-
     gallery.appendChild(card);
+
   });
+
 }
 
-function showModal(photo) {
-  const modalImage = document.getElementById("modalImage");
-  const modalCaption = document.getElementById("modalCaption");
-  const modal = document.getElementById("modal");
+
+// 앨범 열기
+
+function showAlbum(photo) {
+
+  currentAlbum = photo;
+  currentIndex = 0;
 
   modalImage.style.display = "";
-  modalImage.src = photo.src;
-  modalCaption.textContent = `${photo.date} · ${photo.caption}`;
+  memoText.style.display = "none";
 
-  const memoText = document.getElementById("modalMemoText");
-  if (memoText) memoText.style.display = "none";
+  updateModal();
 
   modal.classList.add("show");
   document.body.style.overflow = "hidden";
-}
 
-function hideModal() {
-  document.getElementById("modal").classList.remove("show");
-  document.body.style.overflow = "";
-
-  const memoText = document.getElementById("modalMemoText");
-  if (memoText) memoText.style.display = "none";
 }
 
 
+// 사진 변경
+
+function updateModal() {
+
+  if (!currentAlbum) return;
+
+  modalImage.src = currentAlbum.src[currentIndex];
+
+  const captions = currentAlbum.captions;
+
+  const photoCaption = captions && captions[currentIndex]
+    ? captions[currentIndex]
+    : currentAlbum.caption;
+
+  modalCaption.textContent =
+    `${currentAlbum.date} · ${photoCaption}`;
+
+  modalCounter.textContent =
+    `${currentIndex + 1} / ${currentAlbum.src.length}`;
+
+  const multiple = currentAlbum.src.length > 1;
+
+  document.getElementById("prevBtn").style.display =
+    multiple ? "flex" : "none";
+
+  document.getElementById("nextBtn").style.display =
+    multiple ? "flex" : "none";
+
+  document.getElementById("prevBtn").disabled =
+    currentIndex === 0;
+
+  document.getElementById("nextBtn").disabled =
+    currentIndex === currentAlbum.src.length - 1;
+
+}
+
+
+// 좌우 버튼으로 사진 넘기기
+
+function changePhoto(direction, event) {
+
+  if (event) event.stopPropagation();
+
+  if (!currentAlbum) return;
+
+  const nextIndex = currentIndex + direction;
+
+  if (nextIndex < 0 ||
+      nextIndex >= currentAlbum.src.length) return;
+
+  currentIndex = nextIndex;
+
+  updateModal();
+
+}
+
+
+// 메모 확대
+
+function showMemo(photo) {
+
+  currentAlbum = null;
+
+  modalImage.style.display = "none";
+
+  document.getElementById("prevBtn").style.display = "none";
+  document.getElementById("nextBtn").style.display = "none";
+
+  modalCaption.textContent =
+    `${photo.date} · ${photo.caption}`;
+
+  modalCounter.textContent = "";
+
+  memoText.textContent = photo.description || "";
+  memoText.style.display = "block";
+
+  modal.classList.add("show");
+  document.body.style.overflow = "hidden";
+
+}
+
+
+// 확대 화면 닫기
+
 function hideModal() {
-  document.getElementById("modal").classList.remove("show");
+
+  modal.classList.remove("show");
+
   document.body.style.overflow = "";
+
+  modalImage.src = "";
+  currentAlbum = null;
+
+  memoText.style.display = "none";
+
 }
 
 function closeModal(event) {
-  if (event.target.id === "modal") hideModal();
+
+  if (event.target === modal) {
+    hideModal();
+  }
+
 }
 
+
+// 키보드 좌우 화살표 지원
+
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") hideModal();
+
+  if (!modal.classList.contains("show")) return;
+
+  if (event.key === "Escape") {
+    hideModal();
+  }
+
+  if (event.key === "ArrowLeft") {
+    changePhoto(-1);
+  }
+
+  if (event.key === "ArrowRight") {
+    changePhoto(1);
+  }
+
 });
+
+
+// 모바일 터치로 사진 넘기기
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+const modalContent = document.querySelector(".modal-content");
+
+modalContent.addEventListener("touchstart", event => {
+
+  touchStartX = event.changedTouches[0].screenX;
+
+}, { passive: true });
+
+
+modalContent.addEventListener("touchend", event => {
+
+  touchEndX = event.changedTouches[0].screenX;
+
+  const distance = touchEndX - touchStartX;
+
+  if (Math.abs(distance) < 50) return;
+
+  if (!currentAlbum) return;
+
+  if (distance < 0) {
+    changePhoto(1);
+  } else {
+    changePhoto(-1);
+  }
+
+}, { passive: true });
+
 
 makeFilters();
 renderPhotos();
+
 </script>
 
 </body>
