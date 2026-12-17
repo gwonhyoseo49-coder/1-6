@@ -925,11 +925,28 @@ function showAlbum(photo) {
 
 // 사진 변경
 
+
 function updateModal() {
 
   if (!currentAlbum) return;
 
-  modalImage.src = currentAlbum.src[currentIndex];
+  const imageFile = currentAlbum.src[currentIndex];
+
+  // 기존 이미지 로딩을 초기화하고 새 파일 불러오기
+  modalImage.onload = null;
+  modalImage.onerror = null;
+  modalImage.removeAttribute("src");
+
+  modalImage.onload = () => {
+    console.log("사진 불러오기 성공:", imageFile);
+  };
+
+  modalImage.onerror = () => {
+    console.log("사진 불러오기 실패:", imageFile);
+    modalCaption.textContent = `사진을 불러오지 못했어: ${imageFile}`;
+  };
+
+  modalImage.src = imageFile;
 
   const captions = currentAlbum.captions;
 
@@ -956,7 +973,6 @@ function updateModal() {
 
   document.getElementById("nextBtn").disabled =
     currentIndex === currentAlbum.src.length - 1;
-
 }
 
 
